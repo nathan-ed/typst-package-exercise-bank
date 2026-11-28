@@ -1,4 +1,4 @@
-#import "@preview/exercise-bank:0.8.0": *
+#import "@preview/exercise-bank:0.8.1": *
 
 // =============================================================================
 // DOCUMENT SETUP
@@ -95,7 +95,7 @@
   #v(1cm)
   #text(size: 11pt)[
     A comprehensive solution for creating, organizing, and filtering exercises\
-    Version 0.8.0\
+    Version 0.8.1\
     Nathan Scheinmann
   ]
 ]
@@ -139,7 +139,7 @@
 Import the package in your Typst document:
 
 ```typst
-#import "@preview/exercise-bank:0.8.0": exo, exo-setup
+#import "@preview/exercise-bank:0.8.1": exo, exo-setup
 ```
 
 == Quick Start
@@ -1553,7 +1553,7 @@ Exercise sheets often read better on two columns, statements and solutions flowi
 `exo-page-columns` is a show rule: it switches the page to `count` columns, draws an optional vertical rule in the middle of every gutter, and (unless told otherwise) moves the badges above the statements so they cost no column width.
 
 ```typst
-#import "@preview/exercise-bank:0.8.0": exo, exo-page-columns
+#import "@preview/exercise-bank:0.8.1": exo, exo-page-columns
 
 #show: exo-page-columns.with(count: 2, rule: 0.5pt + gray)
 
