@@ -1,6 +1,6 @@
 // beautitled interop: parts, "section"/"chapter" prefixes and automatic
-// per-section corrections with exo-auto-chapter (needs @local/beautitled:0.3.0)
-#import "@local/beautitled:0.3.0": *
+// per-section corrections with exo-auto-chapter (needs @preview/beautitled:0.3.1)
+#import "@preview/beautitled:0.3.1": *
 #import "../lib.typ": *
 #set page(width: 14cm, height: auto, margin: 1.5cm)
 #show: beautitled-init

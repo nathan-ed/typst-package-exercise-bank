@@ -1094,6 +1094,10 @@
 // starts beside it (an exercise header line, a rule, a sheet title block).
 #let exo-corner-fit(body) = context {
   let zone = _exo-corner-zone.get()
+  // no exo-corner before this point: nothing to avoid. Reading the position
+  // anyway costs a layout pass per header and makes long documents miss the
+  // convergence limit.
+  if zone == none { return body }
   // read here rather than inside `layout`: a context created only once the
   // zone is known would learn its own position one layout pass later
   let pos = here().position()
@@ -1109,8 +1113,9 @@
 // exercise cannot draw its frame around the zone.
 #let _corner-clear() = context {
   let zone = _exo-corner-zone.get()
+  if zone == none { return }
   let pos = here().position()
-  if zone == none or pos.page != zone.page or pos.y >= zone.bottom { return }
+  if pos.page != zone.page or pos.y >= zone.bottom { return }
   layout(available => {
     let r = _corner-reserve(zone, pos, available.width)
     if r != none { v(r.height) }
@@ -1188,9 +1193,13 @@
       [
         #line(length: 0pt, stroke: 0.45pt + white)
         #v(-0.2em)
-        #if aside == none { body } else {
+        // In a block of its own, the statement starts at the same height as the
+        // side label whatever it opens with: a block with its own `above` (a
+        // taskize #tasks call, a list, an equation) would otherwise replace the
+        // paragraph spacing the label is set with and climb above it.
+        #block(width: 100%, if aside == none { body } else {
           exo-corner-fit(grid(columns: (1fr, auto), column-gutter: 8pt, body, aside))
-        }
+        })
       ],
     )
     if fold == true {
@@ -1565,13 +1574,16 @@
 // let the body flow around the corner zone when it starts beside it.
 #let qr-attach-body(qr, body, cfg) = context {
   let zone = _exo-corner-zone.get()
-  let pos = here().position()
   let plain = if qr == none { body } else if cfg.at("qr-position", default: "auto") == "tasks" {
     qr-overlay-body(qr, body)
   } else {
     qr-wrap-body(qr, body)
   }
-  if zone == none or pos.page != zone.page or pos.y >= zone.bottom { return plain }
+  // the position is read only when there is a corner zone to avoid (see
+  // exo-corner-fit)
+  if zone == none { return plain }
+  let pos = here().position()
+  if pos.page != zone.page or pos.y >= zone.bottom { return plain }
   // the floater, if any, goes right under the corner zone, and the body
   // flows around both
   let padded = if qr != none { box(inset: (left: 10pt, bottom: 6pt), qr) }
