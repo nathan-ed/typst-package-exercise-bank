@@ -1,6 +1,6 @@
 # exercise-bank
 
-[![exercise-bank on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.8.1-239dad?labelColor=eee)](https://typst.app/universe/package/exercise-bank)
+[![exercise-bank on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.9.0-239dad?labelColor=eee)](https://typst.app/universe/package/exercise-bank)
 [![Full package manual as PDF](https://img.shields.io/badge/Manual-pdf-333333?labelColor=eee)](https://github.com/nathan-ed/typst-package-exercise-bank/blob/4baae0dc7ad42cf8dcf225c692744fef5bfe2455/docs/manual.pdf)
 [![Distributed under the MIT license](https://img.shields.io/badge/License-MIT-333333?labelColor=eee)](LICENSE)
 
@@ -26,8 +26,8 @@ Click on an image to see the source code.
 | Linked Corrections | Inline Solutions | Corrections Only |
 | [![Badge placed above the statement instead of in a left margin column](gallery/badge-position.svg)](gallery/badge-position.typ) | [![Exercises and their corrections set on two columns with a vertical rule](gallery/two-columns.svg)](gallery/two-columns.typ) | [![The same badge shape at three sizes](gallery/badge-size.svg)](gallery/badge-size.typ) |
 | Badge Position | Two-Column Layouts | Badge Size |
-| [![Exercise titles and a worked example whose solution stays visible in the student version](gallery/titles-worked.svg)](gallery/titles-worked.typ) | [![Exercises numbered per section with solutions printed before each new section](gallery/section-numbering.svg)](gallery/section-numbering.typ) | |
-| Titles and Worked Examples | Per-Section Numbering | |
+| [![Exercise titles and a worked example whose solution stays visible in the student version](gallery/titles-worked.svg)](gallery/titles-worked.typ) | [![Exercises numbered per section with solutions printed before each new section](gallery/section-numbering.svg)](gallery/section-numbering.typ) | [![Exercises gathered under group titles in three looks: a bold title over a thin rule, lettered titles, and titles with the exercises they cover](gallery/groups.svg)](gallery/groups.typ) |
+| Titles and Worked Examples | Per-Section Numbering | Exercise Groups |
 | [![Clickable exercise references with their page and originating beautitled part](gallery/references-1.svg)](gallery/references.typ) | [![A short test with the points of each exercise and a blank for the mark](gallery/points.svg)](gallery/points.typ) | [![A worksheet whose title rule, exercise header and first questions keep clear of a QR code in the top right corner](gallery/corner.svg)](gallery/corner.typ) |
 | Exercise References | Points | Page Corner |
 
@@ -69,7 +69,7 @@ Click on an image to see the source code.
 ## Quick Start
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo
+#import "@preview/exercise-bank:0.9.0": exo
 
 #exo(
   exercise: [
@@ -83,7 +83,7 @@ Click on an image to see the source code.
 ### Simple Exercise
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo
+#import "@preview/exercise-bank:0.9.0": exo
 
 #exo(
   exercise: [
@@ -95,7 +95,7 @@ Click on an image to see the source code.
 ### Exercise with Solution
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo
+#import "@preview/exercise-bank:0.9.0": exo
 
 #exo(
   exercise: [
@@ -110,7 +110,7 @@ Click on an image to see the source code.
 ### Multiple Exercises
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo
+#import "@preview/exercise-bank:0.9.0": exo
 
 #exo(exercise: [Simplify $x^2 + 2x + 1$.])
 #exo(exercise: [Factor $x^2 - 4$.])
@@ -130,7 +130,7 @@ Controls what content is displayed:
 - `"sol"` - Show only solutions/corrections (hide exercises)
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup
 
 // Student worksheet - exercises only
 #exo-setup(display: "ex")
@@ -151,7 +151,7 @@ Controls whether to show solutions or corrections:
 - `"mixed"` - Default to solution, but show correction for exercises with `show-corr: true`
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup
 
 // Student version - show solutions
 #exo-setup(corr-display: "solution")
@@ -182,7 +182,7 @@ Controls where solutions/corrections appear:
 **Important:** with `"end-section"` and `"end-chapter"`, the solutions are only *collected* - you decide where they appear by calling `#exo-section-end()` / `#exo-chapter-end()` (or `#exo-print-solutions()`) at that point, or by using `exo-auto-chapter` (see below) to do it automatically.
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup, exo-print-solutions
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup, exo-print-solutions
 
 // Solutions at end of section
 #exo-setup(corr-loc: "end-section")
@@ -199,7 +199,7 @@ Controls where solutions/corrections appear:
 Instead of calling `#exo-chapter-end()` manually, wrap your document with `exo-auto-chapter`: the pending solutions/corrections are printed right before each new level-1 heading and at the end of the document, and the exercise counter resets at each chapter.
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup, exo-auto-chapter
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup, exo-auto-chapter
 
 #exo-setup(corr-loc: "end-chapter", counter-reset: "chapter")
 #show: exo-auto-chapter
@@ -217,7 +217,7 @@ Instead of calling `#exo-chapter-end()` manually, wrap your document with `exo-a
 `sol-loc` controls where *solutions* go, independently of corrections (default `auto` = follow `corr-loc`). A typical setup: the short answer right below the statement, the full correction at the end of the chapter.
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup, exo-auto-chapter
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup, exo-auto-chapter
 
 #exo-setup(
   corr-display: "correction",  // show both the correction and the solution
@@ -266,7 +266,7 @@ Corrections are detailed solutions for teachers, including pedagogical notes and
 ### Exercise with Correction
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup
 
 #exo-setup(corr-display: "correction")
 
@@ -286,7 +286,7 @@ Corrections are detailed solutions for teachers, including pedagogical notes and
 Create teacher answer keys showing only corrections:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup
 
 #exo-setup(
   display: "sol",              // Only show solutions/corrections
@@ -304,7 +304,7 @@ Create teacher answer keys showing only corrections:
 Use `corr-display: "mixed"` to default to solutions while showing corrections for specific exercises:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup
 
 #exo-setup(corr-display: "mixed")
 
@@ -354,7 +354,7 @@ When creating exercise documents, you may have incomplete corrections or solutio
 - Hide placeholders in student versions
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup
 
 // Teacher draft version - shows placeholders
 #exo-setup(
@@ -384,7 +384,7 @@ When creating exercise documents, you may have incomplete corrections or solutio
 Tag exercises with metadata for organization and filtering:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo
+#import "@preview/exercise-bank:0.9.0": exo
 
 #exo(
   exercise: [Solve $x + 1 = 5$.],
@@ -399,7 +399,7 @@ Tag exercises with metadata for organization and filtering:
 Display only exercises matching certain criteria:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-filter
+#import "@preview/exercise-bank:0.9.0": exo, exo-filter
 
 // First, define exercises (they display normally)
 #exo(exercise: [Exercise 1], topic: "algebra")
@@ -410,6 +410,34 @@ Display only exercises matching certain criteria:
 #exo-filter(topic: "algebra")  // Shows exercises 1 and 3
 ```
 
+### Grouping Exercises
+
+`exo-group` puts a title over a group of exercises ("Solving linear
+equations", then "Word problems"), without a heading of the document. The
+title always stays with its first exercise across a page break, and exercise
+numbers continue from one group to the next.
+
+```typst
+#import "@preview/exercise-bank:0.9.0": exo, exo-group
+
+#exo-group[Solving linear equations]
+#exo(exercise: [Solve $2x + 5 = 13$.])
+#exo(exercise: [Solve $3(x - 1) = 2x + 4$.])
+
+#exo-group[Word problems]
+#exo(exercise: [A number plus its double is 27. Find it.])
+```
+
+Three looks, chosen with `exo-setup(group-style: ...)`:
+`"rule"` (default), a bold title over a thin grey rule; `"letter"`, "A. Solving
+linear equations", handy to say "do part B" in class; `"range"`, the title with
+the exercises it covers on the right ("exercises 1 and 2", in the text
+language, or your own format with `group-range`).
+
+`group-reset: true` restarts the numbering in each group.
+`group-outlined: true` lists the groups in the table of contents, one level
+below the heading they follow; they stay out of it by default.
+
 ## Exercise Banks
 
 Define exercises once, use them anywhere. Perfect for creating exercise collections.
@@ -417,7 +445,7 @@ Define exercises once, use them anywhere. Perfect for creating exercise collecti
 ### Defining Bank Exercises
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-define
+#import "@preview/exercise-bank:0.9.0": exo-define
 
 // These don't display - just registered
 #exo-define(
@@ -440,7 +468,7 @@ Define exercises once, use them anywhere. Perfect for creating exercise collecti
 ### Displaying Bank Exercises
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-show, exo-show-many
+#import "@preview/exercise-bank:0.9.0": exo-show, exo-show-many
 
 // Show a single exercise by ID
 #exo-show("quad-1")
@@ -454,7 +482,7 @@ Define exercises once, use them anywhere. Perfect for creating exercise collecti
 Use powerful filtering to select exercises:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-select
+#import "@preview/exercise-bank:0.9.0": exo-select
 
 // All quadratics exercises
 #exo-select(topic: "quadratics")
@@ -477,7 +505,7 @@ Use powerful filtering to select exercises:
 Tag exercises with competencies and display them visually:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-define, exo-show, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo-define, exo-show, exo-setup
 
 #exo-setup(show-competencies: true)
 
@@ -494,7 +522,7 @@ Tag exercises with competencies and display them visually:
 ### Filter by Competency
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-select
+#import "@preview/exercise-bank:0.9.0": exo-select
 
 // Exercises with specific competency
 #exo-select(competency: "C1.1")
@@ -508,7 +536,7 @@ Tag exercises with competencies and display them visually:
 ### Global Setup
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-setup
+#import "@preview/exercise-bank:0.9.0": exo-setup
 
 #exo-setup(
   // Display control
@@ -546,7 +574,7 @@ Tag exercises with competencies and display them visually:
 Change labels for different languages:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-setup
+#import "@preview/exercise-bank:0.9.0": exo-setup
 
 // French
 #exo-setup(
@@ -567,7 +595,7 @@ Change labels for different languages:
 Choose from 12 different badge styles:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup
 
 // Circled number style
 #exo-setup(badge-style: "circled")
@@ -728,7 +756,7 @@ The body remains breakable; older compilers retain the non-sticky fallback.
 Control when exercise numbering resets:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-setup, exo-section-start, exo-chapter-start
+#import "@preview/exercise-bank:0.9.0": exo-setup, exo-section-start, exo-chapter-start
 
 // Reset at each section
 #exo-setup(counter-reset: "section")
@@ -799,7 +827,7 @@ Works with [beautitled](https://typst.app/universe/package/beautitled): `number-
 Display exercise IDs for reference:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-setup, exo
+#import "@preview/exercise-bank:0.9.0": exo-setup, exo
 
 #exo-setup(show-id: true)
 
@@ -816,7 +844,7 @@ Display exercise IDs for reference:
 Mark exercises as advanced to display a visual cue before the label:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup
 
 // Default symbol is "*"
 #exo(
@@ -1033,7 +1061,7 @@ actual number and page. It works before or after the target, including across
 chapter files included in one compiled document.
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup, exo-cite
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup, exo-cite
 #set heading(numbering: "1.")
 #exo-setup(exercise-label: "Exercice", number-prefix: "chapter")
 
@@ -1090,7 +1118,7 @@ files in one master document to resolve these references.
 ### Reset Counter
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-reset-counter
+#import "@preview/exercise-bank:0.9.0": exo-reset-counter
 
 #exo-reset-counter()  // Reset exercise numbering to 0
 ```
@@ -1098,7 +1126,7 @@ files in one master document to resolve these references.
 ### Clear Registry
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-clear-registry
+#import "@preview/exercise-bank:0.9.0": exo-clear-registry
 
 #exo-clear-registry()  // Clear all registered exercises
 ```
@@ -1106,7 +1134,7 @@ files in one master document to resolve these references.
 ### Count Exercises
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo-count
+#import "@preview/exercise-bank:0.9.0": exo-count
 
 Total algebra exercises: #exo-count(topic: "algebra")
 Level 1M exercises: #exo-count(level: "1M")
@@ -1238,6 +1266,13 @@ Level 1M exercises: #exo-count(level: "1M")
 | `solution-below` | length | 0.8em | Space below solution boxes |
 | `correction-above` | length | 0.8em | Space above correction boxes |
 | `correction-below` | length | 0.8em | Space below correction boxes |
+| `group-style` | string | "rule" | Look of `exo-group` titles: `"rule"` (bold title over a thin grey rule), `"letter"` ("A. Title"), `"range"` (title, and the exercises it covers on the right) |
+| `group-numbering` | string | "A." | Numbering pattern of the `"letter"` style |
+| `group-reset` | bool | false | Exercise numbers restart at 1 in each group |
+| `group-outlined` | bool | false | Groups appear in the table of contents, one level below the heading they follow |
+| `group-above` | length | 1.4em | Space above a group title |
+| `group-below` | length | 0.7em | Space between a group title and its first exercise |
+| `group-range` | function/auto | auto | `"range"` style: `(first, last, count) => content`; auto = "exercices 1 à 4" / "exercises 1–4" by text language |
 | `advanced-symbol` | content/none | "*" | Symbol for advanced exercises |
 | `optional-symbol` | content/none | star icon | Symbol for optional exercises |
 | `corr-given-symbol` | content/none | dumbbell icon | Symbol when correction is handed out |
@@ -1267,7 +1302,7 @@ This predates 0.6.4 (it reproduces on 0.6.3). Either use `link-style: "icon"`, o
 ## Complete Example
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": *
+#import "@preview/exercise-bank:0.9.0": *
 
 // Setup
 #exo-setup(
@@ -1318,6 +1353,14 @@ This predates 0.6.4 (it reproduces on 0.6.3). Either use `link-style: "icon"`, o
 MIT License - see LICENSE file for details.
 
 ## Changelog
+
+### [0.9.0] - 2026-12-08
+
+#### Added
+- **`exo-group`: titles over groups of exercises**, in three looks (`group-style`: `"rule"`, `"letter"`, `"range"`). A group title stays with its first exercise across a page break; numbering continues across groups unless `group-reset: true`; groups join the table of contents with `group-outlined: true`, one level below the heading they follow, and are left alone by beautitled and `exo-auto-chapter`.
+
+#### Changed
+- `compiler` raised from 0.11.0 to 0.13.0: the tiaoma 0.4.0 dependency already required Typst 0.13, so 0.11 and 0.12 could not import the package anyway.
 
 ### [0.8.1] - 2026-11-28
 

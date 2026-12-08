@@ -2,7 +2,7 @@
 // A worksheet with a QR code next to its title: the title rule, the exercise
 // headers and the first statement all keep clear of it
 
-#import "@preview/exercise-bank:0.8.1": *
+#import "@preview/exercise-bank:0.9.0": *
 #import "@preview/tiaoma:0.4.0": qrcode
 #import "@preview/taskize:0.2.12": tasks
 

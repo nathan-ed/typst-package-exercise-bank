@@ -1,4 +1,4 @@
-#import "@preview/exercise-bank:0.8.1": exo-define, exo-select, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo-define, exo-select, exo-setup
 
 #set page(width: 14cm, height: auto, margin: 1cm)
 

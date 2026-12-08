@@ -261,6 +261,16 @@
   "qr-position": "auto",      // "auto" (per badge style: label margin or wrapped),
                               // "wrap" (always wrap the exercise content around the QR) or
                               // "tasks" (overlay the QR; a taskize #tasks body flows around it)
+  // Exercise groups (exo-group)
+  "group-style": "rule",      // "rule" (bold title over a thin grey rule), "letter" ("A. Title")
+                              // or "range" (title, and the exercises it covers on the right)
+  "group-numbering": "A.",    // Numbering pattern of the "letter" style
+  "group-reset": false,       // true: exercise numbers restart at 1 in each group
+  "group-outlined": false,    // true: groups appear in the table of contents
+  "group-above": 1.4em,       // Space above a group title
+  "group-below": 0.7em,       // Space between a group title and its first exercise
+  "group-range": auto,        // "range" style: (first, last, count) => content;
+                              // auto = "exercices 1 à 4" / "exercises 1–4" by text language
 ))
 
 // Registry of all exercises (for filtering)
@@ -403,6 +413,14 @@
   qr-color: none,         // QR module color
   qr-caption: auto,       // Small caption below every QR code (none to remove)
   qr-position: none,      // "auto" (per badge style), "wrap" (always wrap content)
+  // Exercise groups (exo-group)
+  group-style: none,      // "rule", "letter" or "range"
+  group-numbering: none,  // Pattern of the "letter" style (default "A.")
+  group-reset: none,      // true: exercise numbers restart in each group
+  group-outlined: none,   // true: groups appear in the table of contents
+  group-above: none,      // Space above a group title
+  group-below: none,      // Space below a group title
+  group-range: none,      // "range" style: (first, last, count) => content, or auto
                           // or "tasks" (overlay; taskize #tasks bodies flow around the QR)
 ) = {
   exo-config.update(cfg => {
@@ -489,12 +507,24 @@
     if qr-color != none { new.qr-color = qr-color }
     if qr-caption != auto { new.qr-caption = qr-caption }
     if qr-position != none { new.qr-position = qr-position }
+    if group-style != none {
+      assert(group-style in ("rule", "letter", "range"),
+        message: "exo-setup: group-style must be \"rule\", \"letter\" or \"range\", got " + repr(group-style))
+      new.group-style = group-style
+    }
+    if group-numbering != none { new.group-numbering = group-numbering }
+    if group-reset != none { new.group-reset = group-reset }
+    if group-outlined != none { new.group-outlined = group-outlined }
+    if group-above != none { new.group-above = group-above }
+    if group-below != none { new.group-below = group-below }
+    if group-range != none { new.group-range = group-range }
     new
   })
   // A literal prefix starts a new series ("Série 3" -> 3.1, 3.2, ...): the
   // numbering restarts with it
   if type(number-prefix) in (int, content) or (type(number-prefix) == str and number-prefix not in ("heading", "chapter", "section")) {
     exo-counter.update(0)
+    counter("exo-group-counter").update(0)  // group letters restart too
   }
 }
 
@@ -502,8 +532,13 @@
 // Counter Reset Hooks
 // =============================================================================
 
+// Group letters (exo-group, "letter" style) restart wherever exercise
+// numbers do. The counter is named here: exo-group-counter is defined later.
+#let _exo-group-reset() = counter("exo-group-counter").update(0)
+
 #let exo-reset-counter() = {
   exo-counter.update(0)
+  _exo-group-reset()
 }
 
 #let exo-section-start() = {
@@ -511,6 +546,7 @@
     let cfg = exo-config.get()
     if cfg.counter-reset == "section" {
       exo-counter.update(0)
+      _exo-group-reset()
     }
   }
 }
@@ -520,6 +556,7 @@
     let cfg = exo-config.get()
     if cfg.counter-reset == "chapter" or cfg.counter-reset == "section" {
       exo-counter.update(0)
+      _exo-group-reset()
     }
   }
   exo-pending-solutions.update(())
@@ -1226,6 +1263,94 @@
     block(above: above, below: below, body, ..args)
   }
 }
+
+// =============================================================================
+// Exercise Groups
+// =============================================================================
+
+#let exo-group-counter = counter("exo-group-counter")
+
+// Supplement that tells a group's table-of-contents heading apart from the
+// document's own headings (both carry the <_btl-internal> label).
+#let _exo-group-supplement = [Exercise group]
+
+// Default text of the "range" style, in the text language.
+#let _exo-group-range-text(first, last, count) = context {
+  let fr = text.lang == "fr"
+  if count == 1 {
+    if fr [exercice #first] else [exercise #first]
+  } else if count == 2 {
+    if fr [exercices #first et #last] else [exercises #first and #last]
+  } else {
+    if fr [exercices #first à #last] else [exercises #first–#last]
+  }
+}
+
+/// Title of a group of exercises ("Résoudre une équation du premier degré"),
+/// placed before the exercises it gathers. Three looks (exo-setup group-style):
+/// "rule", a bold title over a thin grey rule; "letter", "A. Title"; "range",
+/// the title with the exercises it covers on the right. The title always stays
+/// with its first exercise across a page break.
+///
+/// Exercise numbers continue from group to group unless group-reset: true.
+/// Groups stay out of the table of contents unless group-outlined: true; they
+/// are then listed one level below the heading they follow.
+#let exo-group(title) = {
+  exo-group-counter.step()
+  context {
+    if exo-config.get().at("group-reset", default: false) { exo-counter.update(0) }
+  }
+  context {
+    let cfg = exo-config.get()
+    let n = exo-group-counter.get().first()
+    let style = cfg.at("group-style", default: "rule")
+    let me = here()
+    let label-text = if style == "letter" {
+      [#numbering(cfg.at("group-numbering", default: "A."), n)#h(0.6em)#title]
+    } else { title }
+
+    // Table of contents: a hidden heading. The <_btl-internal> label keeps
+    // beautitled-init from turning it into a section and exo-auto-chapter from
+    // treating it as a section boundary. Being unnumbered, it does not step
+    // counter(heading), so heading-based exercise numbers are not shifted.
+    if cfg.at("group-outlined", default: false) {
+      let before = query(selector(heading).before(me)).filter(h => h.supplement != _exo-group-supplement)
+      let level = if before.len() > 0 { before.last().level + 1 } else { 1 }
+      place(hide[#heading(level: level, outlined: true, bookmarked: true, numbering: none,
+        supplement: _exo-group-supplement, label-text) <_btl-internal>])
+    }
+
+    // "range": the exercises between this group and the next group or heading.
+    let range = if style == "range" {
+      let ends = query(selector(<_exb-group>).or(heading).after(me)).filter(e =>
+        not (e.func() == heading and e.supplement == _exo-group-supplement)
+        and not (e.func() == metadata and e.value.n == n))
+      let sel = selector(<_exb-reference>).after(me)
+      if ends.len() > 0 { sel = sel.before(ends.first().location(), inclusive: false) }
+      let hits = query(sel)
+      if hits.len() > 0 {
+        let fmt = cfg.at("group-range", default: auto)
+        let fmt = if fmt == auto { _exo-group-range-text } else { fmt }
+        fmt(hits.first().value.number, hits.last().value.number, hits.len())
+      }
+    }
+
+    let heading-text = text(weight: "bold", label-text)
+    sticky-block(
+      above: cfg.at("group-above", default: 1.4em),
+      below: cfg.at("group-below", default: 0.7em),
+      width: 100%,
+      stroke: if style == "rule" { (bottom: 0.5pt + luma(160)) } else { none },
+      inset: if style == "rule" { (bottom: 0.3em) } else { 0pt },
+      if range != none {
+        grid(columns: (1fr, auto), column-gutter: 1em, align: (left + bottom, right + bottom),
+          heading-text, text(size: 0.9em, fill: luma(90), range))
+      } else { heading-text },
+    )
+    [#metadata((kind: "exb-group", n: n)) <_exb-group>]
+  }
+}
+
 
 // Header line followed by the body at an exact distance (header-body-gap):
 // both sit in blocks of their own so the paragraph spacing does not add up

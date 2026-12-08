@@ -1,4 +1,4 @@
-#import "@preview/exercise-bank:0.8.1": *
+#import "@preview/exercise-bank:0.9.0": *
 
 // =============================================================================
 // DOCUMENT SETUP
@@ -139,7 +139,7 @@
 Import the package in your Typst document:
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-setup
+#import "@preview/exercise-bank:0.9.0": exo, exo-setup
 ```
 
 == Quick Start
@@ -668,6 +668,32 @@ Display only exercises matching criteria:
 #exo-filter(level: "easy")
 #exo-filter(topic: "algebra", level: "hard")
 ```
+
+== Grouping Exercises
+
+`exo-group` puts a title over a group of exercises ("Solving linear
+equations", then "Word problems"), without a heading of the document. The
+title always stays with its first exercise across a page break, and exercise
+numbers continue from one group to the next.
+
+```typst
+#exo-group[Solving linear equations]
+#exo(exercise: [Solve $2x + 5 = 13$.])
+#exo(exercise: [Solve $3(x - 1) = 2x + 4$.])
+
+#exo-group[Word problems]
+#exo(exercise: [A number plus its double is 27. Find it.])
+```
+
+Three looks, chosen with `exo-setup(group-style: ...)`:
+`"rule"` (default), a bold title over a thin grey rule; `"letter"`, "A. Solving
+linear equations", handy to say "do part B" in class; `"range"`, the title with
+the exercises it covers on the right ("exercises 1 and 2", in the text
+language, or your own format with `group-range`).
+
+`group-reset: true` restarts the numbering in each group.
+`group-outlined: true` lists the groups in the table of contents, one level
+below the heading they follow; they stay out of it by default.
 
 #pagebreak()
 
@@ -1553,7 +1579,7 @@ Exercise sheets often read better on two columns, statements and solutions flowi
 `exo-page-columns` is a show rule: it switches the page to `count` columns, draws an optional vertical rule in the middle of every gutter, and (unless told otherwise) moves the badges above the statements so they cost no column width.
 
 ```typst
-#import "@preview/exercise-bank:0.8.1": exo, exo-page-columns
+#import "@preview/exercise-bank:0.9.0": exo, exo-page-columns
 
 #show: exo-page-columns.with(count: 2, rule: 0.5pt + gray)
 
@@ -1820,6 +1846,13 @@ Same as `exo`, plus:
   [`solution-below`], [length], [0.8em], [Space below solution boxes],
   [`correction-above`], [length], [0.8em], [Space above correction boxes],
   [`correction-below`], [length], [0.8em], [Space below correction boxes],
+  [`group-style`], [string], ["rule"], [Look of `exo-group` titles: `"rule"` (bold title over a thin grey rule), `"letter"` ("A. Title"), `"range"` (title, and the exercises it covers on the right)],
+  [`group-numbering`], [string], ["A."], [Numbering pattern of the `"letter"` style],
+  [`group-reset`], [bool], [false], [Exercise numbers restart at 1 in each group],
+  [`group-outlined`], [bool], [false], [Groups appear in the table of contents, one level below the heading they follow],
+  [`group-above`], [length], [1.4em], [Space above a group title],
+  [`group-below`], [length], [0.7em], [Space between a group title and its first exercise],
+  [`group-range`], [function/auto], [auto], [`"range"` style: `(first, last, count) => content`; auto = "exercices 1 à 4" / "exercises 1–4" by text language],
   [`underline-gap`], [length/auto], [auto], [underline: title lower edge to rule centre; overrides header-rule-gap; none keeps current value],
   [`underline-below`], [length/auto], [auto], [underline: rule centre to body top; overrides header-body-gap; none keeps current value],
   [`header-rule-gap`], [length/auto], [auto], [underline style: space between the label and its rule],

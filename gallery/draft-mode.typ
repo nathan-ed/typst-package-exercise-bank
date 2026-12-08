@@ -1,4 +1,4 @@
-#import "@preview/exercise-bank:0.8.1": *
+#import "@preview/exercise-bank:0.9.0": *
 
 #set page(width: 16cm, height: auto, margin: 1cm)
 
