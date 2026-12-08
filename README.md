@@ -1,7 +1,7 @@
 # exercise-bank
 
 [![exercise-bank on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.9.0-239dad?labelColor=eee)](https://typst.app/universe/package/exercise-bank)
-[![Full package manual as PDF](https://img.shields.io/badge/Manual-pdf-333333?labelColor=eee)](https://github.com/nathan-ed/typst-package-exercise-bank/blob/4baae0dc7ad42cf8dcf225c692744fef5bfe2455/docs/manual.pdf)
+[![Full package manual as PDF](https://img.shields.io/badge/Manual-pdf-333333?labelColor=eee)](https://github.com/nathan-ed/typst-package-exercise-bank/blob/1f058756381d76ae82657289be78b3c101b2b4da/docs/manual.pdf)
 [![Distributed under the MIT license](https://img.shields.io/badge/License-MIT-333333?labelColor=eee)](LICENSE)
 
 A comprehensive Typst package for creating and managing exercises with solutions, metadata, filtering, and exercise banks. Perfect for teachers, textbook authors, and educational content creators.
