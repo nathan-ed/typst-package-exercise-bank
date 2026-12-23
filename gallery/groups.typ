@@ -1,7 +1,7 @@
 // Exercise groups - exercise-bank
 // exo-group titles in their three looks: "rule", "letter" and "range"
 
-#import "@preview/exercise-bank:0.9.0": *
+#import "@preview/exercise-bank:0.9.1": *
 
 #set page(width: 14cm, height: auto, margin: 1cm)
 #set text(font: "New Computer Modern", size: 11pt, lang: "fr")

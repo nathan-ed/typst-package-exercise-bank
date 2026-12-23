@@ -1,6 +1,6 @@
 # exercise-bank
 
-[![exercise-bank on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.9.0-239dad?labelColor=eee)](https://typst.app/universe/package/exercise-bank)
+[![exercise-bank on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.9.1-239dad?labelColor=eee)](https://typst.app/universe/package/exercise-bank)
 [![Full package manual as PDF](https://img.shields.io/badge/Manual-pdf-333333?labelColor=eee)](https://github.com/nathan-ed/typst-package-exercise-bank/blob/1f058756381d76ae82657289be78b3c101b2b4da/docs/manual.pdf)
 [![Distributed under the MIT license](https://img.shields.io/badge/License-MIT-333333?labelColor=eee)](LICENSE)
 
@@ -69,7 +69,7 @@ Click on an image to see the source code.
 ## Quick Start
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo
+#import "@preview/exercise-bank:0.9.1": exo
 
 #exo(
   exercise: [
@@ -83,7 +83,7 @@ Click on an image to see the source code.
 ### Simple Exercise
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo
+#import "@preview/exercise-bank:0.9.1": exo
 
 #exo(
   exercise: [
@@ -95,7 +95,7 @@ Click on an image to see the source code.
 ### Exercise with Solution
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo
+#import "@preview/exercise-bank:0.9.1": exo
 
 #exo(
   exercise: [
@@ -110,7 +110,7 @@ Click on an image to see the source code.
 ### Multiple Exercises
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo
+#import "@preview/exercise-bank:0.9.1": exo
 
 #exo(exercise: [Simplify $x^2 + 2x + 1$.])
 #exo(exercise: [Factor $x^2 - 4$.])
@@ -130,7 +130,7 @@ Controls what content is displayed:
 - `"sol"` - Show only solutions/corrections (hide exercises)
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup
 
 // Student worksheet - exercises only
 #exo-setup(display: "ex")
@@ -151,7 +151,7 @@ Controls whether to show solutions or corrections:
 - `"mixed"` - Default to solution, but show correction for exercises with `show-corr: true`
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup
 
 // Student version - show solutions
 #exo-setup(corr-display: "solution")
@@ -182,7 +182,7 @@ Controls where solutions/corrections appear:
 **Important:** with `"end-section"` and `"end-chapter"`, the solutions are only *collected* - you decide where they appear by calling `#exo-section-end()` / `#exo-chapter-end()` (or `#exo-print-solutions()`) at that point, or by using `exo-auto-chapter` (see below) to do it automatically.
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup, exo-print-solutions
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup, exo-print-solutions
 
 // Solutions at end of section
 #exo-setup(corr-loc: "end-section")
@@ -199,7 +199,7 @@ Controls where solutions/corrections appear:
 Instead of calling `#exo-chapter-end()` manually, wrap your document with `exo-auto-chapter`: the pending solutions/corrections are printed right before each new level-1 heading and at the end of the document, and the exercise counter resets at each chapter.
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup, exo-auto-chapter
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup, exo-auto-chapter
 
 #exo-setup(corr-loc: "end-chapter", counter-reset: "chapter")
 #show: exo-auto-chapter
@@ -217,7 +217,7 @@ Instead of calling `#exo-chapter-end()` manually, wrap your document with `exo-a
 `sol-loc` controls where *solutions* go, independently of corrections (default `auto` = follow `corr-loc`). A typical setup: the short answer right below the statement, the full correction at the end of the chapter.
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup, exo-auto-chapter
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup, exo-auto-chapter
 
 #exo-setup(
   corr-display: "correction",  // show both the correction and the solution
@@ -242,6 +242,7 @@ With `solution-style: "inline"`, the solution appears under the statement after 
 When corrections are deferred (`pagebreak`, `end-section`, `end-chapter`), enable `link-solutions` to get a small clickable arrow next to the exercise badge that jumps to its correction, and a back-arrow on the correction that returns to the statement - handy for students navigating a PDF.
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(corr-loc: "end-chapter", link-solutions: true)
 ```
 
@@ -250,6 +251,7 @@ The icons are customizable (`link-icon`, `backlink-icon`; set to `none` to hide 
 Prefer the textbook look? With `link-style: "page"`, the exercise instead shows a clickable "Solution p. 30"-style reference at the top right of the statement, pointing to the page where the correction was printed:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(
   corr-loc: "end-chapter",
   link-solutions: true,
@@ -266,7 +268,7 @@ Corrections are detailed solutions for teachers, including pedagogical notes and
 ### Exercise with Correction
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup
 
 #exo-setup(corr-display: "correction")
 
@@ -286,7 +288,7 @@ Corrections are detailed solutions for teachers, including pedagogical notes and
 Create teacher answer keys showing only corrections:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup
 
 #exo-setup(
   display: "sol",              // Only show solutions/corrections
@@ -304,7 +306,7 @@ Create teacher answer keys showing only corrections:
 Use `corr-display: "mixed"` to default to solutions while showing corrections for specific exercises:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup
 
 #exo-setup(corr-display: "mixed")
 
@@ -335,6 +337,7 @@ Use `corr-display: "mixed"` to default to solutions while showing corrections fo
 A worked example keeps its solution under the statement whatever the document-wide settings say: with `display: "ex"` (student version), with a deferred `corr-loc` (`"end-section"`, `"end-chapter"`, `"pagebreak"`), and with `corr-display: "solution"` when the exercise only has a correction.
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(display: "ex")
 
 #exo(
@@ -354,7 +357,7 @@ When creating exercise documents, you may have incomplete corrections or solutio
 - Hide placeholders in student versions
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup
 
 // Teacher draft version - shows placeholders
 #exo-setup(
@@ -384,7 +387,7 @@ When creating exercise documents, you may have incomplete corrections or solutio
 Tag exercises with metadata for organization and filtering:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo
+#import "@preview/exercise-bank:0.9.1": exo
 
 #exo(
   exercise: [Solve $x + 1 = 5$.],
@@ -399,7 +402,7 @@ Tag exercises with metadata for organization and filtering:
 Display only exercises matching certain criteria:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-filter
+#import "@preview/exercise-bank:0.9.1": exo, exo-filter
 
 // First, define exercises (they display normally)
 #exo(exercise: [Exercise 1], topic: "algebra")
@@ -418,7 +421,7 @@ title always stays with its first exercise across a page break, and exercise
 numbers continue from one group to the next.
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-group
+#import "@preview/exercise-bank:0.9.1": exo, exo-group
 
 #exo-group[Solving linear equations]
 #exo(exercise: [Solve $2x + 5 = 13$.])
@@ -445,7 +448,7 @@ Define exercises once, use them anywhere. Perfect for creating exercise collecti
 ### Defining Bank Exercises
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-define
+#import "@preview/exercise-bank:0.9.1": exo-define
 
 // These don't display - just registered
 #exo-define(
@@ -468,7 +471,7 @@ Define exercises once, use them anywhere. Perfect for creating exercise collecti
 ### Displaying Bank Exercises
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-show, exo-show-many
+#import "@preview/exercise-bank:0.9.1": exo-show, exo-show-many
 
 // Show a single exercise by ID
 #exo-show("quad-1")
@@ -482,7 +485,7 @@ Define exercises once, use them anywhere. Perfect for creating exercise collecti
 Use powerful filtering to select exercises:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-select
+#import "@preview/exercise-bank:0.9.1": exo-select
 
 // All quadratics exercises
 #exo-select(topic: "quadratics")
@@ -505,7 +508,7 @@ Use powerful filtering to select exercises:
 Tag exercises with competencies and display them visually:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-define, exo-show, exo-setup
+#import "@preview/exercise-bank:0.9.1": exo-define, exo-show, exo-setup
 
 #exo-setup(show-competencies: true)
 
@@ -522,7 +525,7 @@ Tag exercises with competencies and display them visually:
 ### Filter by Competency
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-select
+#import "@preview/exercise-bank:0.9.1": exo-select
 
 // Exercises with specific competency
 #exo-select(competency: "C1.1")
@@ -536,7 +539,7 @@ Tag exercises with competencies and display them visually:
 ### Global Setup
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-setup
+#import "@preview/exercise-bank:0.9.1": exo-setup
 
 #exo-setup(
   // Display control
@@ -574,7 +577,7 @@ Tag exercises with competencies and display them visually:
 Change labels for different languages:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-setup
+#import "@preview/exercise-bank:0.9.1": exo-setup
 
 // French
 #exo-setup(
@@ -595,7 +598,7 @@ Change labels for different languages:
 Choose from 12 different badge styles:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup
 
 // Circled number style
 #exo-setup(badge-style: "circled")
@@ -626,6 +629,7 @@ By default the badge sits in its own column on the left, so the statement is ind
 `badge-position: "above"` puts the badge alone on a header line and lets the statement run the full width underneath:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(badge-style: "filled-circle", badge-position: "above")
 ```
 
@@ -636,6 +640,7 @@ The setting is independent of `badge-style`, so every badge look above keeps wor
 For full control without touching the package, pass a function as `badge-style`. It receives `(label, number, font-size, color, is-solution)` and returns the badge content:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(badge-style: (label, number, font-size, color, is-solution) => {
   box(stroke: (bottom: 1.5pt + color), inset: (x: 4pt, y: 3pt),
     text(weight: "bold", size: font-size, fill: color)[#number.])
@@ -647,6 +652,7 @@ For full control without touching the package, pass a function as `badge-style`.
 For badge styles, the content is indented by `margin-position` so that exercise, solution, and correction boxes all align. By default (`auto`) it is computed from your configured labels with a 3-digit number (e.g. "Correction 100"). Reduce it for a tighter layout:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(margin-position: 1.6cm)  // narrower label column
 #exo-setup(label-extra: 0pt)        // don't extend labels into the page margin
 ```
@@ -658,6 +664,7 @@ If a badge (or QR code) is wider than the configured margin, the label column wi
 Every badge shape ships with paddings and a corner radius tuned for a 12pt label. `badge-scale` multiplies them - below 1 the badge closes in on the number, above 1 it grows into a block:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(badge-style: "filled-rect", badge-scale: 0.6)  // discreet
 #exo-setup(badge-style: "pill", badge-scale: 1.4)         // roomy
 ```
@@ -665,6 +672,7 @@ Every badge shape ships with paddings and a corner radius tuned for a 12pt label
 The label text keeps the size set by `label-font-size`: scaling the badge changes the box, not the digits, so lower both together for a genuinely small badge. For full control, `badge-pad-x`, `badge-pad-y` and `badge-radius` replace the shape's own values outright (and ignore `badge-scale`). The badge height is always `label-font-size + 2 * badge-pad-y`:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(
   badge-style: "pill",
   label-font-size: 9pt,
@@ -679,6 +687,7 @@ The label column follows the badge as it is resized, so `badge-position: "margin
 ### Exercise Titles
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo(
   title: [Calculer une longueur avec le théorème de Pythagore],
   exercise: [...],
@@ -690,6 +699,7 @@ The full-width styles (`border-accent`, `underline`, `rounded-box`, `header-card
 ### Points
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(points-position: "right", points-format: "score")
 #exo(title: [Théorème de Pythagore], points: 4, exercise: [Calculer $A C$.])
 ```
@@ -702,11 +712,15 @@ The full-width styles (`border-accent`, `underline`, `rounded-box`, `header-card
 
 `points-label` sets the unit (`"pts"` by default). `points-format: "score"` prints "…… / 4 pts", leaving the mark to fill in; a function `(points, label) => content` replaces the whole rendering. By default the badge styles show the points in small grey italics, the full-width styles in the colour and size of their header.
 
+Use `#exam-score-table("a", "b")` after registering exercises with `exo` or `exo-define`. The table follows the supplied ID order and adds numeric scores, including zero and fractional values. Unknown IDs, missing scores and display-only content produce an error naming the exercise.
+
+
 ### Header Spacing
 
 The header of the full-width styles and of `badge-position: "above"` can be tightened (or loosened):
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(
   badge-style: "underline",
   header-rule-gap: 0.25em,  // "Exercice 1" -> rule (underline only)
@@ -739,6 +753,7 @@ For MathALÉA at 11pt (a rule centre 2.2pt below the title baseline, and about
 0.78em of white space below the stroke for a body starting with plain text):
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(
   badge-style: "underline",
   underline-gap: 0.2em,
@@ -756,7 +771,7 @@ The body remains breakable; older compilers retain the non-sticky fallback.
 Control when exercise numbering resets:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-setup, exo-section-start, exo-chapter-start
+#import "@preview/exercise-bank:0.9.1": exo-setup, exo-section-start, exo-chapter-start
 
 // Reset at each section
 #exo-setup(counter-reset: "section")
@@ -777,6 +792,7 @@ Control when exercise numbering resets:
 With `number-prefix: "heading"`, the displayed exercise number is prefixed by the current level-1 heading number, e.g. exercise 5 of chapter 3 shows as "3.5" (on the exercise, its solution, and its correction):
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #set heading(numbering: "1.")
 #exo-setup(number-prefix: "heading", counter-reset: "chapter")
 #show: exo-auto-chapter  // or call #exo-chapter-start() at each chapter
@@ -791,6 +807,7 @@ The separator is configurable with `number-separator` (default `"."`).
 For per-chapter or per-section numbering, the simplest is `number-prefix: "chapter"` or `"section"` together with `exo-auto-chapter`. Nothing else to call:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #show: exo-auto-chapter
 #exo-setup(number-prefix: "section", corr-loc: "end-section")
 
@@ -808,6 +825,7 @@ For per-chapter or per-section numbering, the simplest is `number-prefix: "chapt
 `number-prefix` also accepts a **literal value**, for a series or worksheet number. Setting one restarts the numbering:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(number-prefix: 3)   // Série 3
 #exo(exercise: [...])          // 3.1
 #exo(exercise: [...])          // 3.2
@@ -819,6 +837,7 @@ For per-chapter or per-section numbering, the simplest is `number-prefix: "chapt
 Works with [beautitled](https://typst.app/universe/package/beautitled): `number-prefix: "chapter"` / `"section"` read its counters directly, parts included. From beautitled 0.3.0 the native heading counter is also kept in sync, so `number-prefix: "heading"` works too (without parts: with `enable-parts: true` the first heading level is the part, so prefer `"chapter"`). With beautitled's *direct function calls* (`#chapter(...)` instead of `= headings`), `exo-auto-chapter` has no heading to hook onto - wrap the chapter call instead:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #let chapitre(..args) = { exo-chapter-end(); chapter(..args); exo-chapter-start() }
 ```
 
@@ -827,7 +846,7 @@ Works with [beautitled](https://typst.app/universe/package/beautitled): `number-
 Display exercise IDs for reference:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-setup, exo
+#import "@preview/exercise-bank:0.9.1": exo-setup, exo
 
 #exo-setup(show-id: true)
 
@@ -844,7 +863,7 @@ Display exercise IDs for reference:
 Mark exercises as advanced to display a visual cue before the label:
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup
 
 // Default symbol is "*"
 #exo(
@@ -865,6 +884,7 @@ Mark exercises as advanced to display a visual cue before the label:
 Mark exercises as optional — a star icon appears before the label:
 
 ```typ
+#import "@preview/exercise-bank:0.9.1": *
 #exo(
   exercise: [Skip this if you're short on time. Solve $x^2 - x - 6 = 0$.],
   optional: true,
@@ -878,6 +898,7 @@ Customize or disable the symbol: `exo-setup(optional-symbol: [⭐])` / `exo-setu
 A dumbbell icon signals that the printed correction will be distributed:
 
 ```typ
+#import "@preview/exercise-bank:0.9.1": *
 #exo(
   exercise: [Factor $x^2 - 9$.],
   solution: [$(x-3)(x+3)$],
@@ -897,6 +918,7 @@ Tag each exercise with a `difficulty:` level. The built-in scale has 5 levels; h
 - `"none"` - metadata only (still usable for filtering)
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo(exercise: [Introductory.], difficulty: 1)
 #exo(exercise: [Exam-type.], difficulty: 3)
 #exo(exercise: [Advanced.], difficulty: 4)
@@ -911,6 +933,7 @@ Stars and symbols are placed *below* the badge by default so the badge stays com
 The scale is fully customizable - any keys, any colors, any symbols:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(difficulty-scale: (
   "easy": (color: rgb("#00897b")),
   "hard": (color: rgb("#e65100"), symbol: [🔥]),
@@ -921,6 +944,7 @@ The scale is fully customizable - any keys, any colors, any symbols:
 Difficulty combines well with the `optional` marker: encode every exercise's level, and use `optional: false/true` to mark which ones are mandatory. You can also filter by difficulty:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-select(difficulty: 3)          // one level
 #exo-select(difficulties: (1, 2))   // any of these levels
 #exo-count(difficulty: 4)
@@ -931,6 +955,7 @@ Difficulty combines well with the `optional` marker: encode every exercise's lev
 Attach a QR code to any exercise (e.g. linking to a video correction or an online version). Pass a URL string — the code is generated with [tiaoma](https://typst.app/universe/package/tiaoma/) — or ready-made content:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo(
   exercise: [Solve $2x + 5 = 13$.],
   qr: "https://example.com/corrections/exo-1",
@@ -959,6 +984,7 @@ The placement adapts to the badge style:
 Global options:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(
   qr-size: 1.5cm,          // Target size (default 1.5cm)
   qr-min-size: 1cm,        // Never shrink below this — a smaller QR is hard to
@@ -984,6 +1010,7 @@ Exercise sheets often read better on two columns. Typst's `columns` does the flo
 `exo-page-columns` is a show rule: page columns, an optional vertical rule in the middle of every gutter, and (unless told otherwise) badges moved above the statements so they cost no column width. The text flows from page to page as usual and the rule is redrawn on every page.
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #show: exo-page-columns.with(count: 2, rule: 0.5pt + gray)
 
 #exo(exercise: [...], solution: [...])
@@ -1005,6 +1032,7 @@ Put the show rule after `#set page(...)`: it reads the page geometry to place th
 `exo-columns` puts a single block on several columns while the rest of the document stays full width:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-columns(count: 2, rule: 0.5pt + gray, gutter: 0.7cm)[
   #exo(exercise: [Solve $2x + 3 = 13$.], solution: [$x = 5$])
   #exo(exercise: [Factor $x^2 - 9$.], solution: [$(x-3)(x+3)$])
@@ -1016,6 +1044,7 @@ By default the block is `columns` inside a block whose height is estimated from 
 `balance: true` takes a different route - the body is split into its own pieces (one exercise is one piece) and handed to a grid, which draws the rule at the real height of the content and breaks across pages like any other block. Nothing is estimated and nothing is lost:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-columns(count: 2, rule: 0.5pt + gray, balance: true)[
   #for i in range(1, 60) { exo(exercise: [...]) }
 ]
@@ -1032,6 +1061,7 @@ Both functions take `badge-position`, applied to their own body only: `auto` (th
 Collected corrections (`corr-loc: "end-chapter"` or `"end-section"`) are printed from inside the flow, so they cannot be wrapped in `exo-columns` by hand. `corr-columns` sets them on their own columns whatever the rest of the document does:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-setup(
   corr-loc: "end-chapter",
   corr-columns: 2,
@@ -1061,7 +1091,7 @@ actual number and page. It works before or after the target, including across
 chapter files included in one compiled document.
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo, exo-setup, exo-cite
+#import "@preview/exercise-bank:0.9.1": exo, exo-setup, exo-cite
 #set heading(numbering: "1.")
 #exo-setup(exercise-label: "Exercice", number-prefix: "chapter")
 
@@ -1082,6 +1112,7 @@ exercises, even when a selection spans pages.
 For beautitled documents with parts enabled, add `show-part: true`:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 See #exo-cite("pythagoras", show-part: true).
 // For example: Exercice 1.2 (p. 12, Partie II)
 ```
@@ -1098,6 +1129,7 @@ by default. Use `occurrence: 2` for its second display, or attach a label to a
 specific display call:
 
 ```typst
+#import "@preview/exercise-bank:0.9.1": *
 #exo-select(topic: "geometry") <geometry-sheet>
 See #exo-cite("pythagoras", <geometry-sheet>).
 ```
@@ -1118,7 +1150,7 @@ files in one master document to resolve these references.
 ### Reset Counter
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-reset-counter
+#import "@preview/exercise-bank:0.9.1": exo-reset-counter
 
 #exo-reset-counter()  // Reset exercise numbering to 0
 ```
@@ -1126,7 +1158,7 @@ files in one master document to resolve these references.
 ### Clear Registry
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-clear-registry
+#import "@preview/exercise-bank:0.9.1": exo-clear-registry
 
 #exo-clear-registry()  // Clear all registered exercises
 ```
@@ -1134,7 +1166,7 @@ files in one master document to resolve these references.
 ### Count Exercises
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": exo-count
+#import "@preview/exercise-bank:0.9.1": exo-count
 
 Total algebra exercises: #exo-count(topic: "algebra")
 Level 1M exercises: #exo-count(level: "1M")
@@ -1302,7 +1334,7 @@ This predates 0.6.4 (it reproduces on 0.6.3). Either use `link-style: "icon"`, o
 ## Complete Example
 
 ```typst
-#import "@preview/exercise-bank:0.9.0": *
+#import "@preview/exercise-bank:0.9.1": *
 
 // Setup
 #exo-setup(
@@ -1353,6 +1385,12 @@ This predates 0.6.4 (it reproduces on 0.6.3). Either use `link-style: "icon"`, o
 MIT License - see LICENSE file for details.
 
 ## Changelog
+
+### [0.9.1] - 2026-12-22
+
+#### Fixed
+- Score tables now include points from both `exo` and `exo-define`. Unknown IDs and missing or nonnumeric scores identify the offending exercise. Explicit zeros and fractional scores are supported.
+- Single and filtered displays now share the same rendering code.
 
 ### [0.9.0] - 2026-12-08
 

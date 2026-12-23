@@ -1,6 +1,6 @@
 [package]
 name = "exercise-bank"
-version = "0.9.0"
+version = "0.9.1"
 entrypoint = "lib.typ"
 authors = ["Nathan Scheinmann"]
 license = "MIT"
@@ -11,3 +11,6 @@ categories = ["components", "utility"]
 disciplines = ["mathematics", "education"]
 compiler = "0.13.0"
 exclude = ["docs/*", "gallery", "tests", "*.pdf"]
+
+[tool.package-check.lints]
+"src/kebab-case" = { allow.matches = ["_.*"] }

@@ -3,9 +3,10 @@
 // Supports multiple display modes and filtering
 
 // =============================================================================
-// External Package Imports
+// Imports
 // =============================================================================
 
+#import "src/registry.typ": make-record as _make-record
 #import "@preview/tiaoma:0.4.0": qrcode as _tiaoma-qrcode
 #import "@preview/wrap-it:0.1.1": wrap-content as _wrap-content
 
@@ -2696,151 +2697,129 @@
     // Get number after stepping
     let num = exo-counter.get().first()
 
-  // Generate or use provided ID
-  let exercise-id = if id == auto {
-    "exo-" + str(num)
-  } else {
-    id
-  }
-
-  // Build metadata dictionary
-  let metadata = (
-    topic: topic,
-    level: level,
-    difficulty: difficulty,
-    authors: authors,
-    optional: optional,
-    corr-given: corr-given,
-  )
-  // Add extra metadata
-  for (key, value) in extra-metadata.named() {
-    metadata.insert(key, value)
-  }
-
-  // Build exercise flags
-  let exercise-flags = (
-    solInCorr: sol-in-corr,
-    showCorr: show-corr,
-  )
-
-  // Displayed number (possibly chapter-prefixed) and difficulty badge color
-  let disp-num = format-exo-number(cfg, num)
-  let ex-badge-color = get-exercise-badge-color(cfg, metadata)
-
-  // Create exercise record
-  let exercise-record = (
-    id: exercise-id,
-    number: num,
-    metadata: metadata,
-    exercise: exercise,
-    solution: solution,
-    correction: correction,
-    margin-content: margin-content,
-    qr: qr,
-    qr-sol: qr-sol,
-    qr-corr: qr-corr,
-    solInCorr: sol-in-corr,
-    showCorr: show-corr,
-    title: title,
-    worked: worked,
-  )
-
-  // Register exercise
-  exo-registry.update(reg => {
-    reg.push(exercise-record)
-    reg
-  })
-
-  // Display based on show mode
-  if cfg.display == "sol" {
-    // Only show solution/correction
-    let items-to-show = determine-content-to-show(solution, correction, cfg, exercise-flags, qr-sol: qr-sol, qr-corr: qr-corr)
-    if worked { items-to-show = _worked-items(items-to-show, solution, correction, cfg, qr-sol: qr-sol, qr-corr: qr-corr) }
-    show-content-items(items-to-show, disp-num, exercise-id, cfg, title: title)
-  } else if cfg.display == "ex" {
-    // Only show exercise
-    exo-box(
-      label: get-exercise-label(cfg, metadata),
-      number: disp-num,
-      exercise,
-      exercise-id: exercise-id,
-      ref-data: _exo-reference-data(
-        exercise-id, disp-num, cfg, metadata.at("topic", default: none),
-        group: exo-display-counter.get().first(),
-      ),
-      show-id: cfg.show-id,
-      label-marker: get-exercise-marker(cfg, metadata),
-      badge-sub: get-difficulty-badge-sub(cfg, metadata),
-      margin-content: margin-content,
-      qr: qr,
-      badge-color: ex-badge-color,
-      title: title,
-      points: points,
-    )
-    // Worked example: its solution shows even in the exercises-only version
-    if worked {
-      let items = determine-content-to-show(solution, correction, cfg, exercise-flags, qr-sol: qr-sol, qr-corr: qr-corr)
-      show-content-items(
-        _worked-items(items, solution, correction, cfg, qr-sol: qr-sol, qr-corr: qr-corr),
-        disp-num, exercise-id, cfg, loc: "after", title: title,
-      )
+    // Generate or use provided ID
+    let exercise-id = if id == auto {
+      "exo-" + str(num)
+    } else {
+      id
     }
-  } else {
-    // "both" mode - show exercise and solution/correction
-    let items-to-show = determine-content-to-show(solution, correction, cfg, exercise-flags, qr-sol: qr-sol, qr-corr: qr-corr)
-    // A worked example keeps its solution right under the statement, whatever
-    // corr-loc says (nothing deferred, so no link either)
-    let cfg = if worked { _worked-cfg(cfg) } else { cfg }
-    if worked { items-to-show = _worked-items(items-to-show, solution, correction, cfg, qr-sol: qr-sol, qr-corr: qr-corr) }
 
-    // Exercise <-> correction links: only when something is actually deferred
-    let link-base = none
-    let link-marker = none
-    let header-right = none
-    let exercise-body = exercise
-    if cfg.at("link-solutions", default: false) and has-deferred-items(items-to-show, cfg) {
-      link-base = str(exo-display-counter.get().first())
-      exercise-body = [#make-link-target("exb-ex-" + link-base)#exercise-body]
-      if cfg.at("link-style", default: "icon") == "page" {
-        let routed = attach-page-ref(
-          cfg,
-          make-page-ref(cfg, link-base, items-to-show, ex-badge-color),
-          exercise-body,
+    let exercise-record = _make-record(
+      id: exercise-id, number: num, exercise: exercise,
+      solution: solution, correction: correction, title: title, worked: worked,
+      points: points, qr: qr, qr-sol: qr-sol, qr-corr: qr-corr,
+      sol-in-corr: sol-in-corr, show-corr: show-corr, topic: topic, level: level,
+      difficulty: difficulty, authors: authors, optional: optional,
+      corr-given: corr-given, extra-metadata: extra-metadata.named(),
+    ) + (margin-content: margin-content,)
+    let metadata = exercise-record.metadata
+
+    // Build exercise flags
+    let exercise-flags = (
+      solInCorr: sol-in-corr,
+      showCorr: show-corr,
+    )
+
+    // Displayed number (possibly chapter-prefixed) and difficulty badge color
+    let disp-num = format-exo-number(cfg, num)
+    let ex-badge-color = get-exercise-badge-color(cfg, metadata)
+
+    // Register exercise
+    exo-registry.update(reg => {
+      reg.push(exercise-record)
+      reg
+    })
+
+    // Display based on show mode
+    if cfg.display == "sol" {
+      // Only show solution/correction
+      let items-to-show = determine-content-to-show(solution, correction, cfg, exercise-flags, qr-sol: qr-sol, qr-corr: qr-corr)
+      if worked { items-to-show = _worked-items(items-to-show, solution, correction, cfg, qr-sol: qr-sol, qr-corr: qr-corr) }
+      show-content-items(items-to-show, disp-num, exercise-id, cfg, title: title)
+    } else if cfg.display == "ex" {
+      // Only show exercise
+      exo-box(
+        label: get-exercise-label(cfg, metadata),
+        number: disp-num,
+        exercise,
+        exercise-id: exercise-id,
+        ref-data: _exo-reference-data(
+          exercise-id, disp-num, cfg, metadata.at("topic", default: none),
+          group: exo-display-counter.get().first(),
+        ),
+        show-id: cfg.show-id,
+        label-marker: get-exercise-marker(cfg, metadata),
+        badge-sub: get-difficulty-badge-sub(cfg, metadata),
+        margin-content: margin-content,
+        qr: qr,
+        badge-color: ex-badge-color,
+        title: title,
+        points: points,
+      )
+      // Worked example: its solution shows even in the exercises-only version
+      if worked {
+        let items = determine-content-to-show(solution, correction, cfg, exercise-flags, qr-sol: qr-sol, qr-corr: qr-corr)
+        show-content-items(
+          _worked-items(items, solution, correction, cfg, qr-sol: qr-sol, qr-corr: qr-corr),
+          disp-num, exercise-id, cfg, loc: "after", title: title,
         )
-        exercise-body = routed.body
-        header-right = routed.header-right
-      } else {
-        let icon = cfg.at("link-icon", default: none)
-        if icon != none {
-          link-marker = link(label("exb-corr-" + link-base), icon)
+      }
+    } else {
+      // "both" mode - show exercise and solution/correction
+      let items-to-show = determine-content-to-show(solution, correction, cfg, exercise-flags, qr-sol: qr-sol, qr-corr: qr-corr)
+      // A worked example keeps its solution right under the statement, whatever
+      // corr-loc says (nothing deferred, so no link either)
+      let cfg = if worked { _worked-cfg(cfg) } else { cfg }
+      if worked { items-to-show = _worked-items(items-to-show, solution, correction, cfg, qr-sol: qr-sol, qr-corr: qr-corr) }
+
+      // Exercise <-> correction links: only when something is actually deferred
+      let link-base = none
+      let link-marker = none
+      let header-right = none
+      let exercise-body = exercise
+      if cfg.at("link-solutions", default: false) and has-deferred-items(items-to-show, cfg) {
+        link-base = str(exo-display-counter.get().first())
+        exercise-body = [#make-link-target("exb-ex-" + link-base)#exercise-body]
+        if cfg.at("link-style", default: "icon") == "page" {
+          let routed = attach-page-ref(
+            cfg,
+            make-page-ref(cfg, link-base, items-to-show, ex-badge-color),
+            exercise-body,
+          )
+          exercise-body = routed.body
+          header-right = routed.header-right
+        } else {
+          let icon = cfg.at("link-icon", default: none)
+          if icon != none {
+            link-marker = link(label("exb-corr-" + link-base), icon)
+          }
         }
       }
+
+      // Show exercise
+      exo-box(
+        label: get-exercise-label(cfg, metadata),
+        number: disp-num,
+        exercise-body,
+        exercise-id: exercise-id,
+        ref-data: _exo-reference-data(
+          exercise-id, disp-num, cfg, metadata.at("topic", default: none),
+          group: exo-display-counter.get().first(),
+        ),
+        show-id: cfg.show-id,
+        label-marker: get-exercise-marker(cfg, metadata, extra: link-marker),
+        badge-sub: get-difficulty-badge-sub(cfg, metadata),
+        margin-content: margin-content,
+        qr: qr,
+        badge-color: ex-badge-color,
+        header-right: header-right,
+        title: title,
+        points: points,
+      )
+
+      // Handle solution/correction display (per-type location)
+      place-content-items(items-to-show, disp-num, exercise-id, cfg, link-base: link-base, title: title)
     }
-
-    // Show exercise
-    exo-box(
-      label: get-exercise-label(cfg, metadata),
-      number: disp-num,
-      exercise-body,
-      exercise-id: exercise-id,
-      ref-data: _exo-reference-data(
-        exercise-id, disp-num, cfg, metadata.at("topic", default: none),
-        group: exo-display-counter.get().first(),
-      ),
-      show-id: cfg.show-id,
-      label-marker: get-exercise-marker(cfg, metadata, extra: link-marker),
-      badge-sub: get-difficulty-badge-sub(cfg, metadata),
-      margin-content: margin-content,
-      qr: qr,
-      badge-color: ex-badge-color,
-      header-right: header-right,
-      title: title,
-      points: points,
-    )
-
-    // Handle solution/correction display (per-type location)
-    place-content-items(items-to-show, disp-num, exercise-id, cfg, link-base: link-base, title: title)
-  }
   }  // close context
 }  // close function
 
@@ -3431,38 +3410,14 @@
       id
     }
 
-    // Build metadata dictionary
-    let metadata = (
-      topic: topic,
-      level: level,
-      difficulty: difficulty,
-      authors: authors,
-      optional: optional,
-      corr-given: corr-given,
-    )
-    // Add extra metadata
-    for (key, value) in extra-metadata.named() {
-      metadata.insert(key, value)
-    }
-
-    // Create exercise record (number will be assigned when displayed)
-    let exercise-record = (
-      id: exercise-id,
-      number: none,  // Not yet assigned
-      metadata: metadata,
-      exercise: exercise,
-      solution: solution,
-      correction: correction,
-      competencies: competencies,
-      points: points,
-      qr: qr,
-      qr-sol: qr-sol,
-      qr-corr: qr-corr,
-      solInCorr: sol-in-corr,
-      showCorr: show-corr,
-      title: title,
-      worked: worked,
-    )
+    let exercise-record = _make-record(
+      id: exercise-id, number: none, exercise: exercise,
+      solution: solution, correction: correction, title: title, worked: worked,
+      points: points, qr: qr, qr-sol: qr-sol, qr-corr: qr-corr,
+      sol-in-corr: sol-in-corr, show-corr: show-corr, topic: topic, level: level,
+      difficulty: difficulty, authors: authors, optional: optional,
+      corr-given: corr-given, extra-metadata: extra-metadata.named(),
+    ) + (competencies: competencies,)
 
     // Register exercise without displaying
     exo-registry.update(reg => {
@@ -3470,6 +3425,137 @@
       reg
     })
   }
+}
+
+// Keep reference groups and per-occurrence link targets distinct in selections.
+#let _render-registered(exercise, num, cfg, display-cfg, display-metadata,
+                        group, link-id, do-show-solutions) = {
+  let ex-comps = exercise.at("competencies", default: ())
+  let pts = exercise.at("points", default: none)
+  let ex-qr = exercise.at("qr", default: none)
+  let sol = exercise.at("solution", default: none)
+  let corr = exercise.at("correction", default: none)
+
+  // Build exercise flags
+  let exercise-flags = (
+    solInCorr: exercise.at("solInCorr", default: false),
+    showCorr: exercise.at("showCorr", default: false),
+  )
+
+  // Displayed number (possibly chapter-prefixed) and difficulty badge color
+  let disp-num = format-exo-number(cfg, num)
+  let ex-badge-color = get-exercise-badge-color(cfg, display-metadata)
+
+  // Check display mode
+  if cfg.display-mode == "exam" {
+    // EXAM MODE: Use exo-box with points
+    let exam-cfg = exam-config.get()
+
+    // Display exercise with points in the badge
+    exo-box(
+      label: get-exercise-label(display-cfg, display-metadata),
+      number: disp-num,
+      exercise.exercise,
+      exercise-id: exercise.id,
+      ref-data: _exo-reference-data(
+        exercise.id, disp-num, cfg, display-metadata.at("topic", default: none),
+        group: group,
+      ),
+      show-id: cfg.show-id,
+      competencies: ex-comps,
+      show-competencies: cfg.show-competencies,
+      points: pts,
+      label-marker: get-exercise-marker(display-cfg, display-metadata),
+      badge-sub: get-difficulty-badge-sub(display-cfg, display-metadata),
+      qr: ex-qr,
+      badge-color: ex-badge-color,
+      title: exercise.at("title", default: none),
+    )
+
+    // Show solution if configured
+    if exam-cfg.show-solutions {
+      let items-to-show = determine-content-to-show(sol, corr, cfg, exercise-flags)
+      for item in items-to-show {
+        exam-solution-box(item.content)
+      }
+    }
+  } else {
+    // EXERCISE MODE: Use default exo-box format (no points)
+    // Determine what content to show
+    let items-to-show = determine-content-to-show(
+      sol, corr, cfg, exercise-flags,
+      qr-sol: exercise.at("qr-sol", default: none),
+      qr-corr: exercise.at("qr-corr", default: none),
+    )
+    // Worked example: solution always shown, right after the statement
+    let worked = exercise.at("worked", default: false)
+    let cfg = if worked { _worked-cfg(cfg) } else { cfg }
+    if worked {
+      items-to-show = _worked-items(items-to-show, sol, corr, cfg,
+        qr-sol: exercise.at("qr-sol", default: none),
+        qr-corr: exercise.at("qr-corr", default: none))
+    }
+    let show-items = items-to-show.len() > 0 and (cfg.display == "sol" or do-show-solutions or worked)
+    let ex-title = exercise.at("title", default: none)
+
+    // Exercise <-> correction links: only when something is actually deferred.
+    // The caller supplies a unique link id for each occurrence.
+    let link-base = none
+    let link-marker = none
+    let header-right = none
+    let exercise-body = exercise.exercise
+    if (cfg.display != "sol" and show-items and cfg.at("link-solutions", default: false)
+        and has-deferred-items(items-to-show, cfg)) {
+      link-base = link-id
+      exercise-body = [#make-link-target("exb-ex-" + link-base)#exercise-body]
+      if cfg.at("link-style", default: "icon") == "page" {
+        let routed = attach-page-ref(
+          cfg,
+          make-page-ref(cfg, link-base, items-to-show, ex-badge-color),
+          exercise-body,
+        )
+        exercise-body = routed.body
+        header-right = routed.header-right
+      } else {
+        let icon = cfg.at("link-icon", default: none)
+        if icon != none {
+          link-marker = link(label("exb-corr-" + link-base), icon)
+        }
+      }
+    }
+
+    if cfg.display != "sol" {
+      exo-box(
+        label: get-exercise-label(display-cfg, display-metadata),
+        number: disp-num,
+        exercise-body,
+        exercise-id: exercise.id,
+        ref-data: _exo-reference-data(
+          exercise.id, disp-num, cfg, display-metadata.at("topic", default: none),
+          group: group,
+        ),
+        show-id: cfg.show-id,
+        competencies: ex-comps,
+        show-competencies: cfg.show-competencies,
+        label-marker: get-exercise-marker(display-cfg, display-metadata, extra: link-marker),
+        badge-sub: get-difficulty-badge-sub(display-cfg, display-metadata),
+        qr: ex-qr,
+        badge-color: ex-badge-color,
+        header-right: header-right,
+        title: ex-title,
+      )
+    }
+
+    // Handle solution/correction display (per-type location)
+    if show-items {
+      if cfg.display == "sol" {
+        show-content-items(items-to-show, disp-num, exercise.id, cfg, title: ex-title)
+      } else {
+        place-content-items(items-to-show, disp-num, exercise.id, cfg, link-base: link-base, title: ex-title)
+      }
+    }
+  }
+
 }
 
 // Show a specific exercise by ID
@@ -3494,29 +3580,11 @@
       pagebreak(weak: true)
     }
 
-    // Find exercise by ID
-    let found = none
-    for exercise in registry {
-      if exercise.id == id {
-        found = exercise
-        break
-      }
-    }
+    let found = registry.find(exercise => exercise.id == id)
 
     if found != none {
-      // Determine if we should show solution
-      let do-show-solution = if show-solution == auto {
-        cfg.display != "ex"
-      } else {
-        show-solution
-      }
+      let do-show-solution = cfg.display == "both" and show-solution != false
 
-      // Get competencies and points (with defaults for backward compatibility)
-      let comps = found.at("competencies", default: ())
-      let pts = found.at("points", default: none)
-      let ex-qr = found.at("qr", default: none)
-      let ex-qr-sol = found.at("qr-sol", default: none)
-      let ex-qr-corr = found.at("qr-corr", default: none)
       let display-metadata = found.metadata
       if optional != auto {
         display-metadata.insert("optional", optional)
@@ -3532,121 +3600,9 @@
         display-cfg.insert("corr-given-symbol", corr-given-symbol)
       }
 
-      // Get solution and correction
-      let sol = found.at("solution", default: none)
-      let corr = found.at("correction", default: none)
-
-      // Build exercise flags
-      let exercise-flags = (
-        solInCorr: found.at("solInCorr", default: false),
-        showCorr: found.at("showCorr", default: false),
-      )
-
-      // Displayed number (possibly chapter-prefixed) and difficulty badge color
-      let disp-num = format-exo-number(cfg, num)
-      let ex-badge-color = get-exercise-badge-color(cfg, display-metadata)
-
-      // Check display mode
-      if cfg.display-mode == "exam" {
-        // EXAM MODE: Use exo-box with points
-        let exam-cfg = exam-config.get()
-
-        // Display exercise with points in the badge
-        exo-box(
-          label: get-exercise-label(display-cfg, display-metadata),
-          number: disp-num,
-          found.exercise,
-          exercise-id: found.id,
-          ref-data: _exo-reference-data(
-            found.id, disp-num, cfg, display-metadata.at("topic", default: none),
-            group: exo-display-counter.get().first(),
-          ),
-          show-id: cfg.show-id,
-          competencies: comps,
-          show-competencies: cfg.show-competencies,
-          points: pts,
-          label-marker: get-exercise-marker(display-cfg, display-metadata),
-          badge-sub: get-difficulty-badge-sub(display-cfg, display-metadata),
-          qr: ex-qr,
-          badge-color: ex-badge-color,
-          title: found.at("title", default: none),
-        )
-
-        // Show solution if configured
-        if exam-cfg.show-solutions {
-          let items-to-show = determine-content-to-show(sol, corr, cfg, exercise-flags)
-          for item in items-to-show {
-            exam-solution-box(item.content)
-          }
-        }
-      } else {
-        // EXERCISE MODE: Use default exo-box format (no points)
-        // Determine what content to show
-        let items-to-show = determine-content-to-show(sol, corr, cfg, exercise-flags, qr-sol: ex-qr-sol, qr-corr: ex-qr-corr)
-        // Worked example: solution always shown, right after the statement
-        let worked = found.at("worked", default: false)
-        let cfg = if worked { _worked-cfg(cfg) } else { cfg }
-        if worked { items-to-show = _worked-items(items-to-show, sol, corr, cfg, qr-sol: ex-qr-sol, qr-corr: ex-qr-corr) }
-        let show-items = items-to-show.len() > 0 and (cfg.display == "sol" or (cfg.display == "both" and do-show-solution) or worked)
-        let ex-title = found.at("title", default: none)
-
-        // Exercise <-> correction links: only when something is actually deferred
-        let link-base = none
-        let link-marker = none
-        let header-right = none
-        let exercise-body = found.exercise
-        if (cfg.display != "sol" and show-items and cfg.at("link-solutions", default: false)
-            and has-deferred-items(items-to-show, cfg)) {
-          link-base = str(exo-display-counter.get().first())
-          exercise-body = [#make-link-target("exb-ex-" + link-base)#exercise-body]
-          if cfg.at("link-style", default: "icon") == "page" {
-            let routed = attach-page-ref(
-              cfg,
-              make-page-ref(cfg, link-base, items-to-show, ex-badge-color),
-              exercise-body,
-            )
-            exercise-body = routed.body
-            header-right = routed.header-right
-          } else {
-            let icon = cfg.at("link-icon", default: none)
-            if icon != none {
-              link-marker = link(label("exb-corr-" + link-base), icon)
-            }
-          }
-        }
-
-        // Display exercise based on show mode
-        if cfg.display != "sol" {
-          exo-box(
-            label: get-exercise-label(display-cfg, display-metadata),
-            number: disp-num,
-            exercise-body,
-            exercise-id: found.id,
-            ref-data: _exo-reference-data(
-              found.id, disp-num, cfg, display-metadata.at("topic", default: none),
-              group: exo-display-counter.get().first(),
-            ),
-            show-id: cfg.show-id,
-            competencies: comps,
-            show-competencies: cfg.show-competencies,
-            label-marker: get-exercise-marker(display-cfg, display-metadata, extra: link-marker),
-            badge-sub: get-difficulty-badge-sub(display-cfg, display-metadata),
-            qr: ex-qr,
-            badge-color: ex-badge-color,
-            header-right: header-right,
-            title: ex-title,
-          )
-        }
-
-        // Handle solution/correction display (per-type location)
-        if show-items {
-          if cfg.display == "sol" {
-            show-content-items(items-to-show, disp-num, found.id, cfg, title: ex-title)
-          } else {
-            place-content-items(items-to-show, disp-num, found.id, cfg, link-base: link-base, title: ex-title)
-          }
-        }
-      }
+      let group = exo-display-counter.get().first()
+      _render-registered(found, num, cfg, display-cfg, display-metadata,
+        group, str(group), do-show-solution)
 
       // Apply page break after if configured
       if cfg.page-break == "after" or cfg.page-break == "around" {
@@ -3694,229 +3650,104 @@
   exo-display-counter.step()
 
   context {
-  let cfg = exo-config.get()
-  let registry = exo-registry.get()
-  let call-base = exo-display-counter.get().first()
+    let cfg = exo-config.get()
+    let registry = exo-registry.get()
+    let call-base = exo-display-counter.get().first()
 
-  // Determine solution display
-  let do-show-solutions = if show-solutions == auto {
-    cfg.display != "ex"
-  } else {
-    show-solutions
-  }
-
-  // Filter exercises
-  let filtered = ()
-  for exercise in registry {
-    let meta = exercise.metadata
-    let matches = true
-
-    // Simple exact filters
-    if topic != none and meta.topic != topic { matches = false }
-    if level != none and meta.level != level { matches = false }
-    if difficulty != none {
-      let ex-diff = meta.at("difficulty", default: none)
-      if ex-diff == none or str(ex-diff) != str(difficulty) { matches = false }
-    }
-    // Author filter: check if author is in the authors array
-    if author != none {
-      let ex-authors = meta.at("authors", default: ())
-      if author not in ex-authors { matches = false }
-    }
-
-    // List filters (match any)
-    if topics != none {
-      let found = false
-      for t in topics {
-        if meta.topic == t { found = true; break }
-      }
-      if not found { matches = false }
-    }
-    if levels != none {
-      let found = false
-      for l in levels {
-        if meta.level == l { found = true; break }
-      }
-      if not found { matches = false }
-    }
-    if difficulties != none {
-      let ex-diff = meta.at("difficulty", default: none)
-      let found = false
-      if ex-diff != none {
-        for d in difficulties {
-          if str(ex-diff) == str(d) { found = true; break }
-        }
-      }
-      if not found { matches = false }
-    }
-
-    // Competency filters
-    let ex-comps = exercise.at("competencies", default: ())
-    if competency != none {
-      if competency not in ex-comps { matches = false }
-    }
-    if competencies != none {
-      let found = false
-      for c in competencies {
-        if c in ex-comps { found = true; break }
-      }
-      if not found { matches = false }
-    }
-
-    // Custom filter
-    if where != none and not where(exercise) { matches = false }
-
-    if matches {
-      filtered.push(exercise)
-    }
-  }
-
-  // Apply max limit
-  if max != none and filtered.len() > max {
-    filtered = filtered.slice(0, max)
-  }
-
-  // Display filtered exercises
-  let display-num = 0
-  for exercise in filtered {
-    display-num += 1
-    let num = if renumber { display-num } else { exercise.number }
-    let ex-comps = exercise.at("competencies", default: ())
-    let pts = exercise.at("points", default: none)
-    let ex-qr = exercise.at("qr", default: none)
-    let sol = exercise.at("solution", default: none)
-    let corr = exercise.at("correction", default: none)
-
-    // Build exercise flags
-    let exercise-flags = (
-      solInCorr: exercise.at("solInCorr", default: false),
-      showCorr: exercise.at("showCorr", default: false),
-    )
-
-    // Displayed number (possibly chapter-prefixed) and difficulty badge color
-    let disp-num = format-exo-number(cfg, num)
-    let ex-badge-color = get-exercise-badge-color(cfg, exercise.metadata)
-
-    // Apply page break before if configured
-    if cfg.page-break == "before" or cfg.page-break == "around" {
-      pagebreak(weak: true)
-    }
-
-    // Check display mode
-    if cfg.display-mode == "exam" {
-      // EXAM MODE: Use exo-box with points
-      let exam-cfg = exam-config.get()
-
-      // Display exercise with points in the badge
-      exo-box(
-        label: get-exercise-label(cfg, exercise.metadata),
-        number: disp-num,
-        exercise.exercise,
-        exercise-id: exercise.id,
-        ref-data: _exo-reference-data(
-          exercise.id, disp-num, cfg, exercise.metadata.at("topic", default: none),
-          group: call-base,
-        ),
-        show-id: cfg.show-id,
-        competencies: ex-comps,
-        show-competencies: cfg.show-competencies,
-        points: pts,
-        label-marker: get-exercise-marker(cfg, exercise.metadata),
-        badge-sub: get-difficulty-badge-sub(cfg, exercise.metadata),
-        qr: ex-qr,
-        badge-color: ex-badge-color,
-        title: exercise.at("title", default: none),
-      )
-
-      // Show solution if configured
-      if exam-cfg.show-solutions {
-        let items-to-show = determine-content-to-show(sol, corr, cfg, exercise-flags)
-        for item in items-to-show {
-          exam-solution-box(item.content)
-        }
-      }
+    // Determine solution display
+    let do-show-solutions = if show-solutions == auto {
+      cfg.display != "ex"
     } else {
-      // EXERCISE MODE: Use default exo-box format (no points)
-      // Determine what content to show
-      let items-to-show = determine-content-to-show(
-        sol, corr, cfg, exercise-flags,
-        qr-sol: exercise.at("qr-sol", default: none),
-        qr-corr: exercise.at("qr-corr", default: none),
-      )
-      // Worked example: solution always shown, right after the statement
-      let worked = exercise.at("worked", default: false)
-      let cfg = if worked { _worked-cfg(cfg) } else { cfg }
-      if worked {
-        items-to-show = _worked-items(items-to-show, sol, corr, cfg,
-          qr-sol: exercise.at("qr-sol", default: none),
-          qr-corr: exercise.at("qr-corr", default: none))
-      }
-      let show-items = items-to-show.len() > 0 and (cfg.display == "sol" or do-show-solutions or worked)
-      let ex-title = exercise.at("title", default: none)
+      show-solutions
+    }
 
-      // Exercise <-> correction links: only when something is actually deferred.
-      // Label base combines the call base and the loop index for uniqueness.
-      let link-base = none
-      let link-marker = none
-      let header-right = none
-      let exercise-body = exercise.exercise
-      if (cfg.display != "sol" and show-items and cfg.at("link-solutions", default: false)
-          and has-deferred-items(items-to-show, cfg)) {
-        link-base = str(call-base) + "-" + str(display-num)
-        exercise-body = [#make-link-target("exb-ex-" + link-base)#exercise-body]
-        if cfg.at("link-style", default: "icon") == "page" {
-          let routed = attach-page-ref(
-            cfg,
-            make-page-ref(cfg, link-base, items-to-show, ex-badge-color),
-            exercise-body,
-          )
-          exercise-body = routed.body
-          header-right = routed.header-right
-        } else {
-          let icon = cfg.at("link-icon", default: none)
-          if icon != none {
-            link-marker = link(label("exb-corr-" + link-base), icon)
+    // Filter exercises
+    let filtered = ()
+    for exercise in registry {
+      let meta = exercise.metadata
+      let matches = true
+
+      // Simple exact filters
+      if topic != none and meta.topic != topic { matches = false }
+      if level != none and meta.level != level { matches = false }
+      if difficulty != none {
+        let ex-diff = meta.at("difficulty", default: none)
+        if ex-diff == none or str(ex-diff) != str(difficulty) { matches = false }
+      }
+      // Author filter: check if author is in the authors array
+      if author != none {
+        let ex-authors = meta.at("authors", default: ())
+        if author not in ex-authors { matches = false }
+      }
+
+      // List filters (match any)
+      if topics != none {
+        let found = false
+        for t in topics {
+          if meta.topic == t { found = true; break }
+        }
+        if not found { matches = false }
+      }
+      if levels != none {
+        let found = false
+        for l in levels {
+          if meta.level == l { found = true; break }
+        }
+        if not found { matches = false }
+      }
+      if difficulties != none {
+        let ex-diff = meta.at("difficulty", default: none)
+        let found = false
+        if ex-diff != none {
+          for d in difficulties {
+            if str(ex-diff) == str(d) { found = true; break }
           }
         }
+        if not found { matches = false }
       }
 
-      if cfg.display != "sol" {
-        exo-box(
-          label: get-exercise-label(cfg, exercise.metadata),
-          number: disp-num,
-          exercise-body,
-          exercise-id: exercise.id,
-          ref-data: _exo-reference-data(
-            exercise.id, disp-num, cfg, exercise.metadata.at("topic", default: none),
-            group: call-base,
-          ),
-          show-id: cfg.show-id,
-          competencies: ex-comps,
-          show-competencies: cfg.show-competencies,
-          label-marker: get-exercise-marker(cfg, exercise.metadata, extra: link-marker),
-          badge-sub: get-difficulty-badge-sub(cfg, exercise.metadata),
-          qr: ex-qr,
-          badge-color: ex-badge-color,
-          header-right: header-right,
-          title: ex-title,
-        )
+      // Competency filters
+      let ex-comps = exercise.at("competencies", default: ())
+      if competency != none {
+        if competency not in ex-comps { matches = false }
       }
-
-      // Handle solution/correction display (per-type location)
-      if show-items {
-        if cfg.display == "sol" {
-          show-content-items(items-to-show, disp-num, exercise.id, cfg, title: ex-title)
-        } else {
-          place-content-items(items-to-show, disp-num, exercise.id, cfg, link-base: link-base, title: ex-title)
+      if competencies != none {
+        let found = false
+        for c in competencies {
+          if c in ex-comps { found = true; break }
         }
+        if not found { matches = false }
+      }
+
+      // Custom filter
+      if where != none and not where(exercise) { matches = false }
+
+      if matches {
+        filtered.push(exercise)
       }
     }
 
-    // Apply page break after if configured
-    if cfg.page-break == "after" or cfg.page-break == "around" {
-      pagebreak(weak: true)
+    // Apply max limit
+    if max != none and filtered.len() > max {
+      filtered = filtered.slice(0, max)
     }
-  }
+
+    // Display filtered exercises
+    let display-num = 0
+    for exercise in filtered {
+      display-num += 1
+      let num = if renumber { display-num } else { exercise.number }
+      if cfg.page-break == "before" or cfg.page-break == "around" {
+        pagebreak(weak: true)
+      }
+      _render-registered(exercise, num, cfg, cfg, exercise.metadata,
+        call-base, str(call-base) + "-" + str(display-num), do-show-solutions)
+
+      // Apply page break after if configured
+      if cfg.page-break == "after" or cfg.page-break == "around" {
+        pagebreak(weak: true)
+      }
+    }
   }  // close context
 }
 
@@ -3984,14 +3815,14 @@
   let total = 0
 
   for (idx, id) in ids.enumerate() {
-    for exercise in registry {
-      if exercise.id == id {
-        let pts = exercise.at("points", default: 0)
-        points-list.push((num: idx + 1, points: pts))
-        total += pts
-        break
-      }
-    }
+    let entry = registry.find(exercise => exercise.id == id)
+    assert(entry != none, message: "exam-score-table: unknown exercise " + repr(id))
+    let pts = entry.at("points", default: none)
+    assert(type(pts) == int or type(pts) == float or type(pts) == decimal,
+      message: "exam-score-table: expected numeric points for " + repr(id))
+    points-list.push((num: idx + 1, points: pts))
+    // Sum the printed values, including mixed decimal and float scores.
+    total += if type(pts) == float { decimal(str(pts)) } else { pts }
   }
 
   // Build table
